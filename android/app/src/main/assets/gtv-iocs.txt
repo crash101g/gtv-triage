@@ -283,3 +283,43 @@ alphasdk
 popanet
 gms-native
 brd.sdk
+
+# ===========================================================================
+# "JM" LOADER CHAIN — Amlogic S905L2 / p291 sticks sold as "FireTV" /
+# "FIVE STICK" (fake "Android 15" over Android 9, userdebug/test-keys,
+# ro.adb.secure=0)
+# ===========================================================================
+# Observed first-hand on two retail sticks (2026-11/12) and matching the chain
+# reported in https://github.com/tqhit/cleanyourprojector/issues/2 . A root
+# daemon (jmsu --daemon, init service "root_access") plus an init chain
+# (ttyunos.rc -> copytty.sh -> /data/ttyunos/*.sh) wget scripts from the C2
+# hosts below, register the device (MAC, serial, country) at
+# /product/adrDevice/saveDevice, then pull and run tar.gz task bundles as root
+# and silently (re)install apps. Same family name as ttyunos.com above.
+#
+# Root loader + init chain:
+/system/bin/jmsu
+/system/etc/init/root_access.rc
+/system/etc/init/ttyunos.rc
+/system/bin/copytty.sh
+/system/xbin/root_access.sh
+/data/ttyunos/
+/data/local/rule/
+/data/install-recovery-v9.sh
+# C2 / payload hosts:
+v7ying.com
+v8ying.com
+v9ying.com
+mzenstack.com
+123.207.77.74
+# Packages dropped or preinstalled by the chain (uid system / platform-signed
+# where noted). Fake Google and Netflix names are spoofs:
+com.eusfu.appstore
+com.google.android.gms.ninecat
+com.master.ttyunos.superuser
+com.master.accessibility
+com.master.apps
+com.abc.ninja
+com.netflix.ninja
+com.smart.tv.launcher
+com.ht2.launcher

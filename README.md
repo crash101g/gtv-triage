@@ -89,8 +89,8 @@ evidence to confirm every flag by hand.
 | 🧩 **Sideload vetting** | Inventories every non-Play app, hashes it, YARA-scans pulled APKs, and links each to VirusTotal |
 | 🛡️ **Firmware integrity** | Verified boot, bootloader lock, SELinux, release-keys, `ro.debuggable`/`ro.secure` |
 | 🦠 **Known-malware checks** | Vo1d / BADBOX / BADBOX 2.0 packages, dropped artifacts, native libs |
-| 📇 **182-indicator IOC feed** | Packages, paths, 100+ C2 domains, proxyware SDKs — substring-matched, editable |
-| 🧬 **5 YARA rules** | Vo1d backdoor, BADBOX T95, BADBOX 2.0 loader, PEACHPIT proxyware, shared C2 domains |
+| 📇 **204-indicator IOC feed** | Packages, paths, 100+ C2 domains, proxyware SDKs — substring-matched, editable |
+| 🧬 **6 YARA rules** | Vo1d backdoor, BADBOX T95, BADBOX 2.0 loader, PEACHPIT proxyware, shared C2 domains, JM loader chain |
 | 📊 **Graded scoring** | Severity-weighted 0–100 score with a CRITICAL/HIGH/MEDIUM/LOW breakdown |
 | 🔗 **VirusTotal built-in** | API enrichment *or* `--vt-links` mode that generates clickable GUI links with **no API key** |
 | 🧮 **Persistence sweep** | Boot receivers, init services, jobs, alarms, device admins, a11y/notification listeners, IMEs |
@@ -153,8 +153,8 @@ VT_API_KEY=xxxxx ./gtv-triage.py --device 192.168.1.50:5555 --virustotal
 | File | Purpose |
 |---|---|
 | `gtv-triage.py` | The triage engine — discovery, collection, scoring, VirusTotal, diffing |
-| `gtv-iocs.txt` | 182 indicators (Vo1d + BADBOX/BADBOX 2.0 + proxyware) — edit freely |
-| `gtv-malware.yar` | 5 YARA rules for pulled APKs / unpacked DEX / recovered ELF backdoors |
+| `gtv-iocs.txt` | 204 indicators (Vo1d + BADBOX/BADBOX 2.0 + JM loader + proxyware) — edit freely |
+| `gtv-malware.yar` | 6 YARA rules for pulled APKs / unpacked DEX / recovered ELF backdoors |
 
 Each run writes to `tv-triage-runs/<timestamp>_<build-id>/`:
 - `raw/` — unmodified command output
